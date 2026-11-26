@@ -1,0 +1,9 @@
+ÍKORA v1.5 — BASE BACKEND
+- PHP/PDO e configuração MySQL.
+- Esquema de administradores, candidaturas, fotografias e histórico de decisões.
+- API de autenticação por sessão.
+- API de submissão multipart com validação de imagens (JPG/PNG/WEBP), até 8 ficheiros e 5 MB por ficheiro.
+- API de revisão protegida por sessão.
+- Endpoint público que devolve apenas anúncios aprovados.
+- O frontend v1.4 ainda não está ligado a todos estes endpoints. A integração visual é a próxima etapa.
+- Ainda não existem contas de parceiros, reservas, pagamentos, emails ou validação documental.

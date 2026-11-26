@@ -1,0 +1,34 @@
+ÍKORA — VERSÃO 1.5 | BASE BACKEND PHP + MYSQL
+================================================
+Mantém o protótipo visual v1.4 e acrescenta a primeira camada de backend:
+- Base de dados MySQL para administradores, candidaturas, fotografias e histórico.
+- API de autenticação administrativa por sessão.
+- API para receber candidaturas e guardar fotografias no servidor.
+- API de revisão administrativa protegida por sessão.
+- Endpoint público que devolve exclusivamente alojamentos aprovados.
+
+ATENÇÃO: esta é a base técnica inicial. O formulário e o painel visual ainda não estão ligados a todos os endpoints. Não utilizar em produção nem anunciar como plataforma comercial pronta. Ainda faltam integração completa do frontend, contas de parceiros, reservas, pagamentos, emails, recuperação de palavra-passe, validação documental e revisão de segurança.
+
+INSTALAÇÃO NO WAMPSERVER
+1. Faça uma cópia de segurança da versão anterior.
+2. Extraia IKORA_Prototipo_UXUI_v1.5 para C:\wamp64\www\
+3. Inicie Apache e MySQL.
+4. Abra http://localhost/phpmyadmin/ e importe database/ikora.sql.
+5. Copie config/config.example.php para config/config.php.
+6. Edite config/config.php com os dados do MySQL. Em WampServer local, root sem palavra-passe é comum, mas confirme os seus dados.
+7. Confirme permissões de escrita na pasta uploads.
+8. Abra http://localhost/IKORA_Prototipo_UXUI_v1.5/setup_admin.php e crie o primeiro administrador (palavra-passe mínima de 12 caracteres).
+9. Apague setup_admin.php imediatamente após a criação.
+10. O protótipo visual abre em http://localhost/IKORA_Prototipo_UXUI_v1.5/
+
+ENDPOINTS
+GET api/auth.php?action=status
+POST api/auth.php?action=login (JSON: email, password)
+POST api/auth.php?action=logout
+GET api/submissions.php (sessão administrativa)
+POST api/submissions.php (multipart/form-data; campos do formulário e fotos)
+POST api/review.php (JSON: id, status, note; sessão administrativa)
+GET api/public-listings.php (apenas aprovados)
+
+SEGURANÇA
+Não publicar na Internet antes da integração e auditoria. Activar HTTPS em alojamento público, usar credenciais próprias, apagar setup_admin.php e proteger backups/uploads. A pasta config tem bloqueio Apache via .htaccess; servidores Nginx exigem regra equivalente. Não introduzir dados pessoais reais nesta fase.
