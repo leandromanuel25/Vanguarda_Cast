@@ -88,8 +88,8 @@ function renderReviews(){
 }
 function getReview(id){return allReviews().find(x=>x.id===id)}
 function saveReview(id,patch){const rows=getSubmissions();const i=rows.findIndex(x=>x.id===id);if(i>=0){rows[i]={...rows[i],...patch,updatedAt:new Date().toLocaleString('pt-PT')};setSubmissions(rows)}else{const d=demoApprovals.find(x=>x.id===id);if(d)Object.assign(d,patch)}renderReviews()}
-$('#reviewFilter')?.addEventListener('change',renderReviews);
-$('#reviewSearch')?.addEventListener('input',renderReviews);
+if(!window.IKORA_SUPABASE_MODE)$('#reviewFilter')?.addEventListener('change',renderReviews);
+if(!window.IKORA_SUPABASE_MODE)$('#reviewSearch')?.addEventListener('input',renderReviews);
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-review]');if(!b)return;
  const x=getReview(b.dataset.review);if(!x)return;
@@ -104,5 +104,6 @@ document.addEventListener('click',e=>{
  saveReview(b.dataset.id,{status:b.dataset.decision,reviewNote:note});
  $('#modal').classList.remove('show','wide-modal');toast(`Estado actualizado: ${b.dataset.decision}.`);
 });
-renderReviews();
+if(!window.IKORA_SUPABASE_MODE)renderReviews();
+window.ikoraPage=page;window.ikoraToast=toast;window.ikoraModal=modal;
 $('#mobileMenu').onclick=()=>$('.main-nav').classList.toggle('open');

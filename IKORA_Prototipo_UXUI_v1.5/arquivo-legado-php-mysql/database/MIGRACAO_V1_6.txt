@@ -1,0 +1,20 @@
+ÍKORA v1.6 — NOTA DE BASE DE DADOS
+===================================
+
+A instalação limpa da v1.6 utiliza o nome ikora_db.
+O ficheiro ikora.sql cria ikora_db e cria as tabelas-base (administradores,
+candidaturas, fotografias e histórico de revisão).
+
+IMPORTANTE — NÃO APAGAR A BASE ANTIGA
+A v1.5 utilizava o nome ikora. Se já importou a v1.5, essa base pode conter
+dados. A v1.6 NÃO apaga, renomeia nem copia automaticamente a base antiga.
+Antes de alterar a configuração:
+1. Abra o phpMyAdmin e confirme se existem as bases `ikora` e/ou `ikora_db`.
+2. Faça Exportar de qualquer base que contenha dados importantes.
+3. Se pretende continuar com os dados antigos, não importe às cegas: primeiro
+   confirme qual base contém as tabelas e registos que deseja preservar.
+4. A configuração de exemplo aponta para `ikora_db`. Se a sua base ativa ainda
+   for `ikora`, altere apenas `db.name` em config.php para `ikora` até realizar
+   uma migração planeada.
+
+Esta versão não executa DROP DATABASE, DROP TABLE ou limpeza de registos.
