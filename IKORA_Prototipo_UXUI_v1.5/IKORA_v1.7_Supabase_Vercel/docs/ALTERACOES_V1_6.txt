@@ -1,0 +1,7 @@
+ALTERAÇÕES DA v1.6
+- Base de dados padrão alterada de `ikora` para `ikora_db` em instalação limpa.
+- Protecção explícita dos dados existentes da v1.5 através de nota de migração.
+- Configuração de exemplo documentada; não inclui credenciais locais.
+- Sessões PHP com strict mode, cookies apenas HTTP-only e SameSite=Lax.
+- Cabeçalhos HTTP adicionais no bootstrap da API.
+- Mantidos o frontend, CSS, JavaScript, logótipo, endpoints e tabelas da v1.5.
